@@ -24,6 +24,30 @@
           "value": "确定两个局部无迹乘积观测量的可分联合数值域所保留面积比例的尖锐下界，即可确定这类双量子比特测量的最小面积比。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero or linearly dependent observables fail positive ordinary area. Rank-deficient states and zero mixture weights are admissible, and all admissible ratios have finite areas and a positive denominator.",
+        "correspondence": {
+          "conclusion": "The least value is required to be exactly one half. Membership in the ratio set gives attainment and the lower-bound component compares this value with every admissible ratio.",
+          "correspondence": "The finite coordinate functions carry the same planar Lebesgue measure as the source. The trace expectations are real by Hermiticity and cyclicity, and the quotient takes the separable area over the full-state area.",
+          "definitions": "Equation One supplies separability, and Definition One supplies the joint ranges with a common state for both expectations. The frozen target uses these definitions with positive semidefinite trace-one complex matrices.",
+          "hypotheses": "Every pair consists of two Hermitian products with separately traceless complex two-by-two factors. Positivity of the ordinary area implements real linear independence for these traceless observables.",
+          "reviewer": "site-review-ZuvzpL-w3JqHz8kDPfF57mQZYDCA6DozmtLwTTo6-Zo",
+          "scope": "The source gives a separately named extremum for this restricted family of pairs, with a numerically reported value and exact witness. Conjecture Eight covers the one-observable length ratio and has its own source and proof coordinates.",
+          "source_statement": "Definition Two sets the minimum over independent measurements. Section Two, subsection C specializes it to two locally traceless product measurements on two qubits and reports the value one half after Theorem Nine and in Table One."
+        },
+        "dependencies": "The statement uses Mathlib matrix positivity and trace, Kronecker products, finite mixtures, real coordinate volume and the least-element predicate. The corresponding proof gap is an exact global lower bound for this restricted family.",
+        "domains": "The local state and observable factors are complex two-by-two matrices, the composite operators are complex four-by-four matrices indexed by two qubits, and the range coordinates form a real plane.",
+        "evidence": {
+          "audit_sha256": "237b3a74d1cb28cf2694fb289e41c7139ee65d480cc049261f612322d226f443",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dce15752918af593df82831ab7120f519e9b4202df21a414f9436a5df586a8f2"
+        },
+        "nonvacuity": "Appendix E and Figure Seven exhibit an independent pair consisting of the two matching Pauli products. The ordinary area is four and the separable area is two.",
+        "preparer": "site-publication-2eba6e7824aa0e5072d72ac71a833b1b2b2a5262",
+        "reviewer": "site-review-ZuvzpL-w3JqHz8kDPfF57mQZYDCA6DozmtLwTTo6-Zo",
+        "source_sha256": "acfdd9dab5ad25d95c62314a990d3997eb4696d0d0262eb0678496cfc0975193",
+        "target_digest": "ff9474a265dc4011aca0e36e96260ba834c64632094d678175f174f4f5302754"
+      },
       "source": {
         "authors": [
           "Timo Simnacher",
@@ -37,7 +61,7 @@
         "revision": "2eba6e7824aa0e5072d72ac71a833b1b2b2a5262",
         "sha256": "acfdd9dab5ad25d95c62314a990d3997eb4696d0d0262eb0678496cfc0975193"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ff9474a265dc4011aca0e36e96260ba834c64632094d678175f174f4f5302754"
     }
   }

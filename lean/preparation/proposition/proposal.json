@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $i\\in\\{1,2\\}$, write $A_i=B_i\\otimes C_i$, where $B_i$ and $C_i$ are traceless Hermitian complex $2\\times2$ matrices.",
+      "id": "locally-traceless-observables",
+      "lean_fragment": "let isLocallyTracelessProduct (A : Bipartite) : Prop :=\n    ∃ B C : Local, B.IsHermitian ∧ C.IsHermitian ∧ B.trace = 0 ∧ C.trace = 0 ∧\n      A = B ⊗ₖ C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is a positive semidefinite complex matrix of trace one. Let $\\mathcal D$ be the density matrices on $\\mathbb C^2\\otimes\\mathbb C^2$.",
+      "id": "density-matrices",
+      "lean_fragment": "let isLocalDensity (ρ : Local) : Prop := ρ.PosSemidef ∧ ρ.trace = 1\n  let density : Set Bipartite := {ρ | ρ.PosSemidef ∧ ρ.trace = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal D_{\\mathrm{sep}}$ be their separable subset, consisting of finite sums $\\rho=\\sum_j p_j\\sigma_j\\otimes\\tau_j$ with $p_j\\ge 0$, $\\sum_j p_j=1$, and two local density matrices $\\sigma_j,\\tau_j$ for every $j$.",
+      "id": "separability",
+      "lean_fragment": "let separable : Set Bipartite :=\n    {ρ | ∃ (n : ℕ) (weights : Fin n → ℝ) (left right : Fin n → Local),\n      (∀ j, 0 ≤ weights j ∧ isLocalDensity (left j) ∧ isLocalDensity (right j)) ∧\n      (∑ j, weights j) = 1 ∧\n      ρ = ∑ j, Complex.ofReal (weights j) • (left j ⊗ₖ right j)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For either state set $S$, define\n$$\nL_S(A_1,A_2)=\\left\\{ \\bigl(\\operatorname{Tr}(\\rho A_1),\\operatorname{Tr}(\\rho A_2)\\bigr):\\rho\\in S \\right\\}\\subseteq\\mathbb R^2.\n$$\nUse $L=L_{\\mathcal D}$ and $L_{\\mathrm{SEP}}=L_{\\mathcal D_{\\mathrm{sep}}}$.",
+      "id": "joint-numerical-ranges",
+      "lean_fragment": "let jointRange (states : Set Bipartite) (A : Fin 2 → Bipartite) : Set (Fin 2 → ℝ) :=\n    {x | ∃ ρ ∈ states, x = (fun i => (ρ * A i).trace.re)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Area is two-dimensional Lebesgue measure. The measurements are independent when $A_1,A_2$ are linearly independent over $\\mathbb R$. Equivalently here, the ordinary joint numerical range has positive area.",
+      "id": "measurements-and-area",
+      "lean_fragment": "(∀ i, isLocallyTracelessProduct (A i)) ∧\n    0 < volume (jointRange density A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the least possible value of\n$$\n\\frac{\\operatorname{area} L_{\\mathrm{SEP}}(A_1,A_2)}\n     {\\operatorname{area} L(A_1,A_2)}\n$$",
+      "id": "area-ratio-direction",
+      "lean_fragment": "r = volume (jointRange separable A) / volume (jointRange density A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This asks for both the lower bound $\\tfrac12$ for every admissible pair and a pair attaining it.",
+      "id": "universal-lower-bound",
+      "lean_fragment": "IsLeast {r : ℝ≥0∞ | ∃ A : Fin 2 → Bipartite,\n    (∀ i, isLocallyTracelessProduct (A i)) ∧\n    0 < volume (jointRange density A) ∧\n    r = volume (jointRange separable A) / volume (jointRange density A)} (1 / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This asks for both the lower bound $\\tfrac12$ for every admissible pair and a pair attaining it.",
+      "id": "attainment-at-one-half",
+      "lean_fragment": "IsLeast {r : ℝ≥0∞ | ∃ A : Fin 2 → Bipartite,\n    (∀ i, isLocallyTracelessProduct (A i)) ∧\n    0 < volume (jointRange density A) ∧\n    r = volume (jointRange separable A) / volume (jointRange density A)} (1 / 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2eba6e7824aa0e5072d72ac71a833b1b2b2a5262",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks whether one half is a sharp lower bound for the separable to ordinary area ratio for every independent pair in this family. It also asks for an admissible pair attaining the value.",
+      "credit": "Timo Simnacher, Jakub Czartowski, Konrad Szymański and Karol Życzkowski introduced the extremum and reported one half by numerical optimization. They proved an area ratio formula for a fixed pair and supplied an attaining Pauli pair.",
+      "motivation": "Locally measurable products are practical for entanglement detection. The least retained area fraction describes the greatest possible relative reduction of the joint numerical range when the states are restricted to separable states.",
+      "statement": "Is the least possible value of\n$$\n\\frac{\\operatorname{area} L_{\\mathrm{SEP}}(A_1,A_2)}\n     {\\operatorname{area} L(A_1,A_2)}\n$$\nequal to $\\tfrac12$ over all pairs of independent, locally traceless product observables on two qubits? This asks for both the lower bound $\\tfrac12$ for every admissible pair and a pair attaining it.",
+      "title": "Minimum area ratio of the separable joint numerical range for two locally traceless two-qubit product observables"
+    },
+    "zh": {
+      "contribution": "形式化命题要求核实，每一对合格观测量的可分联合数值域面积至少是普通联合数值域面积的一半，并且存在恰好达到该比例的观测量对。",
+      "credit": "Timo Simnacher、Jakub Czartowski、Konrad Szymański 和 Karol Życzkowski 定义了该极值，并经数值优化报告二分之一。他们证明了固定观测量对的面积比公式，并给出达到该比例的泡利乘积观测量对。",
+      "motivation": "乘积观测量可用局部测量实现。确定可分态联合数值域所保留的最小面积比例，可以刻画这类测量在纠缠检测中所能达到的最大相对面积缩减。",
+      "statement": "在双量子比特系统上，遍历所有由两个独立的局部无迹乘积观测量组成的观测量对，下列面积比的最小值是否为 $\\tfrac12$？\n$$\n\\frac{\\operatorname{area} L_{\\mathrm{SEP}}(A_1,A_2)}\n     {\\operatorname{area} L(A_1,A_2)}\n$$\n所求包括所有合格观测量对的统一下界 $\\tfrac12$，以及达到该下界的一对观测量。",
+      "title": "双量子比特上两个局部无迹乘积观测量的最小可分联合数值域面积比"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-192456-2A5D-TwoQubitLocallyTracelessProductPairMinimumAreaRatio",
+  "review_scope": {
+    "boundary_cases": "Zero or linearly dependent observables fail positive ordinary area. Rank-deficient states and zero mixture weights are admissible, and all admissible ratios have finite areas and a positive denominator.",
+    "correspondence": {
+      "conclusion": "The least value is required to be exactly one half. Membership in the ratio set gives attainment and the lower-bound component compares this value with every admissible ratio.",
+      "correspondence": "The finite coordinate functions carry the same planar Lebesgue measure as the source. The trace expectations are real by Hermiticity and cyclicity, and the quotient takes the separable area over the full-state area.",
+      "definitions": "Equation One supplies separability, and Definition One supplies the joint ranges with a common state for both expectations. The frozen target uses these definitions with positive semidefinite trace-one complex matrices.",
+      "hypotheses": "Every pair consists of two Hermitian products with separately traceless complex two-by-two factors. Positivity of the ordinary area implements real linear independence for these traceless observables.",
+      "reviewer": "site-review-ZuvzpL-w3JqHz8kDPfF57mQZYDCA6DozmtLwTTo6-Zo",
+      "scope": "The source gives a separately named extremum for this restricted family of pairs, with a numerically reported value and exact witness. Conjecture Eight covers the one-observable length ratio and has its own source and proof coordinates.",
+      "source_statement": "Definition Two sets the minimum over independent measurements. Section Two, subsection C specializes it to two locally traceless product measurements on two qubits and reports the value one half after Theorem Nine and in Table One."
+    },
+    "dependencies": "The statement uses Mathlib matrix positivity and trace, Kronecker products, finite mixtures, real coordinate volume and the least-element predicate. The corresponding proof gap is an exact global lower bound for this restricted family.",
+    "domains": "The local state and observable factors are complex two-by-two matrices, the composite operators are complex four-by-four matrices indexed by two qubits, and the range coordinates form a real plane.",
+    "nonvacuity": "Appendix E and Figure Seven exhibit an independent pair consisting of the two matching Pauli products. The ordinary area is four and the separable area is two.",
+    "preparer": "site-publication-2eba6e7824aa0e5072d72ac71a833b1b2b2a5262",
+    "reviewer": "site-review-ZuvzpL-w3JqHz8kDPfF57mQZYDCA6DozmtLwTTo6-Zo",
+    "source_sha256": "acfdd9dab5ad25d95c62314a990d3997eb4696d0d0262eb0678496cfc0975193",
+    "target_digest": "ff9474a265dc4011aca0e36e96260ba834c64632094d678175f174f4f5302754"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Timo Simnacher",
+      "Jakub Czartowski",
+      "Konrad Szymański",
+      "Karol Życzkowski"
+    ],
+    "locator": "Section Two, subsection C, pages five and six, the paragraph following Theorem Nine and Table One. The definitions are in Section One, subsection B, and Section Two, with the definition of separability on page one.",
+    "path": "README.md",
+    "prior_credit": "The authors define the extremum, prove the area ratio formula for a given pair in Theorem Nine and Appendix F, and report one half from numerical optimization in Section Two, subsection C. Appendix E and Figure Seven give a pair with that ratio.",
+    "revision": "2eba6e7824aa0e5072d72ac71a833b1b2b2a5262",
+    "sha256": "acfdd9dab5ad25d95c62314a990d3997eb4696d0d0262eb0678496cfc0975193"
+  },
+  "source_digest": "acfdd9dab5ad25d95c62314a990d3997eb4696d0d0262eb0678496cfc0975193",
+  "sources": {
+    "README.md": {
+      "sha256": "acfdd9dab5ad25d95c62314a990d3997eb4696d0d0262eb0678496cfc0975193"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\nopen scoped BigOperators ComplexOrder ENNReal Kronecker\n\ndef wishpool_target_prop : Prop :=\n  let Local := Matrix (Fin 2) (Fin 2) ℂ\n  let Bipartite := Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ\n  let isLocalDensity (ρ : Local) : Prop := ρ.PosSemidef ∧ ρ.trace = 1\n  let density : Set Bipartite := {ρ | ρ.PosSemidef ∧ ρ.trace = 1}\n  let separable : Set Bipartite :=\n    {ρ | ∃ (n : ℕ) (weights : Fin n → ℝ) (left right : Fin n → Local),\n      (∀ j, 0 ≤ weights j ∧ isLocalDensity (left j) ∧ isLocalDensity (right j)) ∧\n      (∑ j, weights j) = 1 ∧\n      ρ = ∑ j, Complex.ofReal (weights j) • (left j ⊗ₖ right j)}\n  let isLocallyTracelessProduct (A : Bipartite) : Prop :=\n    ∃ B C : Local, B.IsHermitian ∧ C.IsHermitian ∧ B.trace = 0 ∧ C.trace = 0 ∧\n      A = B ⊗ₖ C\n  let jointRange (states : Set Bipartite) (A : Fin 2 → Bipartite) : Set (Fin 2 → ℝ) :=\n    {x | ∃ ρ ∈ states, x = (fun i => (ρ * A i).trace.re)}\n  IsLeast {r : ℝ≥0∞ | ∃ A : Fin 2 → Bipartite,\n    (∀ i, isLocallyTracelessProduct (A i)) ∧\n    0 < volume (jointRange density A) ∧\n    r = volume (jointRange separable A) / volume (jointRange density A)} (1 / 2)\n",
+    "state": "preparing",
+    "target_digest": "ff9474a265dc4011aca0e36e96260ba834c64632094d678175f174f4f5302754"
+  },
+  "target_id": "proposition"
+}

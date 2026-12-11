@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-192456-2A5D-TwoQubitLocallyTracelessProductPairMinimumAreaRatio",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the least possible value of\n$$\n\\frac{\\operatorname{area} L_{\\mathrm{SEP}}(A_1,A_2)}\n     {\\operatorname{area} L(A_1,A_2)}\n$$\nequal to $\\tfrac12$ over all pairs of independent, locally traceless product observables on two qubits? This asks for both the lower bound $\\tfrac12$ for every admissible pair and a pair attaining it.",
+          "title": "Minimum area ratio of the separable joint numerical range for two locally traceless two-qubit product observables",
+          "value": "A sharp lower bound for the area retained by the separable joint numerical range of two locally traceless product observables would determine the worst-case area ratio for this restricted family of two-qubit measurements."
+        },
+        "zh": {
+          "statement": "在双量子比特系统上，遍历所有由两个独立的局部无迹乘积观测量组成的观测量对，下列面积比的最小值是否为 $\\tfrac12$？\n$$\n\\frac{\\operatorname{area} L_{\\mathrm{SEP}}(A_1,A_2)}\n     {\\operatorname{area} L(A_1,A_2)}\n$$\n所求包括所有合格观测量对的统一下界 $\\tfrac12$，以及达到该下界的一对观测量。",
+          "title": "双量子比特上两个局部无迹乘积观测量的最小可分联合数值域面积比",
+          "value": "确定两个局部无迹乘积观测量的可分联合数值域所保留面积比例的尖锐下界，即可确定这类双量子比特测量的最小面积比。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Timo Simnacher",
+          "Jakub Czartowski",
+          "Konrad Szymański",
+          "Karol Życzkowski"
+        ],
+        "locator": "Section Two, subsection C, pages five and six, the paragraph following Theorem Nine and Table One. The definitions are in Section One, subsection B, and Section Two, with the definition of separability on page one.",
+        "path": "README.md",
+        "prior_credit": "The authors define the extremum, prove the area ratio formula for a given pair in Theorem Nine and Appendix F, and report one half from numerical optimization in Section Two, subsection C. Appendix E and Figure Seven give a pair with that ratio.",
+        "revision": "2eba6e7824aa0e5072d72ac71a833b1b2b2a5262",
+        "sha256": "acfdd9dab5ad25d95c62314a990d3997eb4696d0d0262eb0678496cfc0975193"
+      },
+      "state": "preparing",
+      "target_digest": "ff9474a265dc4011aca0e36e96260ba834c64632094d678175f174f4f5302754"
+    }
+  }
 }

@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero factors give a zero observable. Its coordinate is constant zero, so a pair containing it fails the positive-area condition.",
+      "clause": "locally-traceless-observables",
+      "conclusion": "Each constituent observable is a tensor product of traceless Hermitian factors and hence is itself Hermitian and traceless.",
+      "definitions": "Local matrices act on complex dimension two and the composite index is the product of the two local index sets.",
+      "dependencies": "This clause uses the complex matrix trace, Hermiticity and the Kronecker product on product indices.",
+      "hypotheses": "Both factors of each observable are Hermitian and have complex trace zero. No common factors or fixed Pauli directions are required.",
+      "nonvacuity": "The two products of matching Pauli X factors and matching Pauli Z factors in Figure Seven belong to this class.",
+      "quantifiers": "The target ranges over ordered pairs and requires a factorization for each of the two entries. The factors may depend on the entry.",
+      "scope_and_credit": "Section Two, subsection C, Equations Seventeen and Eighteen and the opening of Appendix F fix the family. Their local unitary and nonzero scaling normal form describes the same ratios.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient states are allowed, including rank-one projectors. The zero matrix is excluded by trace one.",
+      "clause": "density-matrices",
+      "conclusion": "The ordinary state set includes mixed states and pure states, as required by the first state-set choice in Definition One.",
+      "definitions": "Being a density matrix means positive semidefiniteness and trace one. The local definition has the same conditions in dimension two.",
+      "dependencies": "Mathlib supplies complex matrices, their trace and positive semidefiniteness. The two domains are explicit in the frozen definition.",
+      "hypotheses": "Positive semidefiniteness allows zero eigenvalues and implies Hermiticity. Trace normalization is exactly one over the complex numbers.",
+      "nonvacuity": "The scalar identity of trace one supplies a state in each dimension and is an interior point in the trace-one Hermitian affine space.",
+      "quantifiers": "The definitions apply to every local or bipartite matrix of the respective size, and the ordinary range uses all bipartite density matrices.",
+      "scope_and_credit": "Equation One and Definition One distinguish single-particle states from bipartite states. The Lean definitions follow this convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Terms with zero weight are admitted, and a length-zero sum is excluded by the normalization. A one-term decomposition is allowed.",
+      "clause": "separability",
+      "conclusion": "Such a sum is positive semidefinite and has trace one because each product has trace one and the weights sum to one.",
+      "definitions": "The separable states are the finite convex combinations of products of two local density matrices, with the same weight and index for each product.",
+      "dependencies": "The definition uses finite sums, real weights embedded as complex scalars and the ordinary matrix Kronecker product.",
+      "hypotheses": "Weights are nonnegative and sum to one. Each factor has trace one and is positive semidefinite. The complex scalar embedding preserves the real weights.",
+      "nonvacuity": "Tensoring the two normalized local identities gives a separable state with a one-term decomposition of weight one.",
+      "quantifiers": "Membership is existential in the common finite index set, real weights and both local-state families. The local conditions hold for every index.",
+      "scope_and_credit": "Equation One on page one attributes the separability convention to the source paper and applies it to the two local factors of a bipartite state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero or redundant observable can make a coordinate relation, but the expectation map is still defined on either state set.",
+      "clause": "joint-numerical-ranges",
+      "conclusion": "The real parts of the traces equal the real expectation coordinates in the paper. Finite two-coordinate real tuples make the same plane.",
+      "definitions": "The ordinary and separable ranges are images of the corresponding state sets under the same joint trace-expectation map.",
+      "dependencies": "Matrix multiplication, complex real part and trace give the coordinate map. The choice of state set determines which image is used.",
+      "hypotheses": "The state and both observables are Hermitian on the admissible domain. Cyclicity of the trace then makes both expectations real.",
+      "nonvacuity": "The normalized identity gives the origin for traceless observables in both ranges. Figure Seven additionally exhibits two full-dimensional ranges.",
+      "quantifiers": "A point has a single existential state witness in the chosen set, and the equality of functions fixes both entries simultaneously.",
+      "scope_and_credit": "Definition One and Equation Two on page two specify common-state real coordinates and both choices for the state domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A dependent pair or a zero observable has zero planar area and is excluded. The ranges are bounded in these finite-dimensional domains.",
+      "clause": "measurements-and-area",
+      "conclusion": "Independence gives a surjective joint map on the trace-zero Hermitian tangent space. A neighborhood of the normalized identity maps to an open neighborhood, giving positive area.",
+      "definitions": "Product Lebesgue measure on the two real coordinate values is Euclidean area. A real linear relation between observables confines the image to a line.",
+      "dependencies": "This correspondence uses the real Hilbert–Schmidt pairing, the trace-one affine state space and the product-volume instance for the real plane.",
+      "hypotheses": "Tracelessness removes scalar-identity directions. For an independent pair, the two Hilbert–Schmidt trace functionals on trace-zero Hermitian matrices are independent.",
+      "nonvacuity": "The independent Pauli-product pair in Figure Seven has an ordinary square range with area four.",
+      "quantifiers": "The area condition is imposed on each candidate pair with both observables locally traceless. It applies to the full-state image.",
+      "scope_and_credit": "Definition Two on page three calls for independent measurements. Proposition Three explains why centering matters before considering dependent families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero ordinary planar area is excluded before the quotient enters the set. Finite areas and a positive denominator give an ordinary real ratio.",
+      "clause": "area-ratio-direction",
+      "conclusion": "The quotient gives the retained fraction of ordinary area, in the same order as Equation Five of the paper.",
+      "definitions": "The numerator measures the separable image and the denominator measures the full-state image in the same two real coordinates.",
+      "dependencies": "The Lean quotient uses extended nonnegative real measures. On this domain, the finite measures and positive denominator agree with the ordinary real fraction.",
+      "hypotheses": "The denominator is strictly positive by admission of the pair and finite because the observables and density matrices are finite-dimensional and the state space is compact.",
+      "nonvacuity": "For the Pauli-product pair of Figure Seven, the separable diamond has area two and the full-state square has area four.",
+      "quantifiers": "Every attainable ratio is obtained from some admissible observable pair, with that same pair used for both joint ranges.",
+      "scope_and_credit": "Definition Two and Equation Five set the quotient direction. Theorem Nine computes the quotient for an individual pair in standard form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dependent pairs are excluded. Eligible pairs with special relative orientations are still included even where a closed-form expression needs to be interpreted by a limit.",
+      "clause": "universal-lower-bound",
+      "conclusion": "Every element of the ratio set is greater than or equal to one half. This is the global lower-bound obligation implicit in the minimum.",
+      "definitions": "The set being ordered is the image of the eligible pairs under the area quotient. The lower-bound comparison is in the usual nonnegative order.",
+      "dependencies": "The least-element predicate supplies the lower-bound direction. Appendix F and Theorem Nine establish the pairwise formula used for the numerical evidence.",
+      "hypotheses": "Every eligible pair has two locally traceless Hermitian products and positive ordinary area. The conclusion adds no restrictions on the pair.",
+      "nonvacuity": "The ratio set is populated by the pair of Pauli products shown in Figure Seven, so the lower-bound claim has concrete instances.",
+      "quantifiers": "The lower-bound component of the least-element predicate quantifies over every attainable ratio, so it applies to every eligible pair.",
+      "scope_and_credit": "The paragraph following Theorem Nine in subsection C reports the extremum numerically and Table One marks the entry with a star. The sharp universal bound remains a proof obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even if a sequence of ratios converges to one half, membership calls for a pair with that exact value.",
+      "clause": "attainment-at-one-half",
+      "conclusion": "A single eligible pair with ratio one half supplies exact attainment, as required by the minimum in the paper.",
+      "definitions": "Attainment means one half is an element of the same ratio set used in the universal lower-bound clause.",
+      "dependencies": "The witness in the source uses the two Hermitian Pauli matrices and the planar ranges displayed in Figure Seven.",
+      "hypotheses": "The witnessing pair must satisfy the local factorization and positive ordinary area conditions that apply to all admissible pairs.",
+      "nonvacuity": "Appendix E and Figure Seven give the Pauli X tensor Pauli X and Pauli Z tensor Pauli Z pair, with square and diamond areas four and two.",
+      "quantifiers": "The membership component of the least-element predicate requires at least one admissible pair whose ratio equals the candidate value.",
+      "scope_and_credit": "Appendix E supplies exact attainment. Theorem Nine and Appendix F concern pairwise areas, and the numerical optimization concerns the global minimum.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dce15752918af593df82831ab7120f519e9b4202df21a414f9436a5df586a8f2",
+  "repository": "lean4human/L4H-20261211-192456-2A5D-TwoQubitLocallyTracelessProductPairMinimumAreaRatio",
+  "reviewer_operation": "site-review-ZuvzpL-w3JqHz8kDPfF57mQZYDCA6DozmtLwTTo6-Zo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the two-qubit product domain, both kinds of density matrices, the common-state joint map, independent measurements, Euclidean area, the quotient direction, and both parts of the exact minimum. The restricted extremum appears explicitly in Section Two, subsection C. Theorem Nine and Appendix F give a pairwise formula, Appendix E gives exact attainment, and the paragraph following Theorem Nine reports the global value using numerical optimization.",
+  "source_digest": "acfdd9dab5ad25d95c62314a990d3997eb4696d0d0262eb0678496cfc0975193",
+  "target_id": "proposition"
+}
